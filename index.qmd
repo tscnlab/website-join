@@ -1,6 +1,6 @@
 ---
 title: Join the unit
-description: Student projects, jobs, PhD opportunities, research visits and collaborations at the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE).
+description: Student projects, jobs, PhD opportunities and research visits at the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE).
 ---
 
 ::: {.home-hero}
@@ -13,7 +13,7 @@ TÜBINGEN · MUNICH
 ```
 
 ::: {.hero-copy}
-Information about joining the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE) for a student project, a job, doctoral research or a visit. We also consider other forms of collaboration.
+Information about joining the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE) for a student project, a job, doctoral research or a visit.
 
 All opportunities require attendance in person at the agreed host location. Remote arrangements are not available.
 :::
@@ -53,14 +53,6 @@ Doctoral positions are usually advertised under Jobs. Structured programmes offe
 Short visits may be possible when the proposed research is mutually beneficial. Prospective visitors are encouraged to seek external funding.
 
 [Research visits →](research-visits.qmd)
-:::
-
-::: {.join-option}
-## Wildcard collaborations
-
-Other proposals, including an artist, writer or architect in residence, are considered with a clear goal and work plan.
-
-[Other forms of collaboration →](collaborations.qmd)
 :::
 
 ::: {.join-option}

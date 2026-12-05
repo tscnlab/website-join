@@ -55,10 +55,6 @@ def check():
             page.get_by_role('link', name='How to enquire about a research visit').click()
             assert page.url.endswith('/apply.html#fellowships-and-research-visits')
             page.goto(origin)
-            page.get_by_role('link', name='Other forms of collaboration').click()
-            page.get_by_role('link', name='How to propose a wildcard collaboration').click()
-            assert page.url.endswith('/apply.html#wildcard-collaborations')
-            page.goto(origin)
             page.get_by_role('link', name='Theses and internships').click()
             assert page.locator('h1').inner_text() == 'BSc/MSc projects and research internships'
             with page.expect_download() as download:
@@ -74,6 +70,7 @@ def check():
                 for suffix in ('/', '/index.html', '/advert.pdf'):
                     response = page.request.get(origin + '/projects/' + project['slug'] + suffix)
                     assert response.status == 404, response.url
+            assert page.request.get(origin + '/collaborations.html').status == 404
             for width,height in [(1440,1000),(390,844),(320,740)]:
                 page.set_viewport_size({'width':width,'height':height})
                 for route in routes:
@@ -81,8 +78,9 @@ def check():
                     assert page.locator('h1').count() == 1, route
                     assert page.locator('main').count() == 1, route
                     assert page.locator('.project-card, #project-search, #location-filter, .programme-list').count() == 0, route
+                    assert page.locator('a[href*="collaborations.html"], a[href*="#wildcard-collaborations"]').count() == 0, route
                     links = page.locator('.site-nav a')
-                    assert links.count() == 10, route
+                    assert links.count() == 9, route
                     for link in links.all():
                         assert link.is_visible(), f'Hidden navigation link: {route}'
                         box = link.bounding_box()
@@ -99,7 +97,7 @@ def check():
             # All guidance and navigation remain usable with JavaScript disabled.
             context = browser.new_context(java_script_enabled=False)
             plain = context.new_page(); plain.goto(origin)
-            for name in ['PhD opportunities', 'Research visits', 'Wildcard collaborations']:
+            for name in ['PhD opportunities', 'Research visits']:
                 plain.get_by_role('navigation').get_by_role('link', name=name, exact=True).click()
                 assert plain.locator('h1').inner_text() == name
             plain.goto(origin)
@@ -121,14 +119,14 @@ def check():
             offline.goto((OUT / 'programmes.html').as_uri())
             offline.locator('main').get_by_role('link', name='student guidance page').click()
             assert offline.url == student_file
-            observations.append(f'{len(archived) * 3} retired project URLs return 404; all root pages support file:// navigation')
+            observations.append(f'{len(archived) * 3} retired project URLs and the withdrawn collaboration page return 404; all root pages support file:// navigation')
             offline.close(); browser.close()
         assert not failures, '\n'.join(failures)
         report = {'result':'PASS','public_pages':len(routes),'unpublished_projects':len(archived),
                   'layout_checks':observations,
                   'behaviour':['Opportunity and application navigation','Funding anchors','Keyboard skip link',
                                'General guidance PDF download','No project listings or discovery UI',
-                               'Retired project URLs return 404','No-JavaScript and local HTML navigation'],
+                               'Retired project and collaboration URLs return 404','No-JavaScript and local HTML navigation'],
                   'browser_errors':failures}
         (results/'browser-report.json').write_text(json.dumps(report,indent=2)+'\n')
         print(json.dumps(report,indent=2))

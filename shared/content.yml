@@ -35,7 +35,6 @@ en:
     phd: PhD opportunities
     student_projects: BSc/MSc projects and research internships
     research_visits: Research visits
-    collaborations: Wildcard collaborations
     funding: External funding
     apply: How to apply
   about: |
@@ -43,7 +42,7 @@ en:
 
     All opportunities require attendance in person at the agreed host location in Tübingen or Munich. Remote arrangements are not available. Scope, location and supervision are agreed individually.
 
-    This site also lists [job vacancies](/jobs.html), [PhD opportunities](/phd.html) and [external funding routes](/funding.html). We consider [short research visits](/research-visits.html) and [other forms of collaboration](/collaborations.html), including residencies, when there is a suitable proposal and mutual benefit.
+    This site also lists [job vacancies](/jobs.html), [PhD opportunities](/phd.html) and [external funding routes](/funding.html). We consider [short research visits](/research-visits.html) when there is a suitable proposal and mutual benefit.
 
     ## Research approach
 
@@ -51,7 +50,7 @@ en:
 
     [Student projects](/student-projects.html) · [General expectations](/expectations.html) · [How to apply](/apply.html)
   expectations: |
-    The expectations below apply to [student projects and research internships](/student-projects.html). Requirements for jobs and doctoral programmes are specified in their calls; research visits and other collaborations are agreed individually.
+    The expectations below apply to [student projects and research internships](/student-projects.html). Requirements for jobs and doctoral programmes are specified in their calls; research visits are agreed individually.
 
     These projects address open research questions rather than predefined teaching exercises. Students are expected to work independently, document decisions and take increasing responsibility, with feedback from their supervisor.
 
@@ -188,10 +187,6 @@ en:
 
     Contact us before submitting an application that names us as a host, allowing time to discuss the proposal and any institutional requirements. Hosting depends on scientific fit, supervision and resources; an enquiry does not constitute a commitment to host or fund the work.
 
-    ## Wildcard collaborations
-
-    For [other forms of collaboration](/collaborations.html), such as an artist, writer or architect in residence, send a short proposal with a **clear goal and work plan**. Explain its connection to the unit's research, your relevant experience or examples of work, the planned activities and outcome, and an indicative timetable. Mention any funding you have or intend to seek.
-
     ## Job applications
 
     See the [jobs page](/jobs.html) for current vacancies. For an advertised position, follow the email application instructions and deadline in the vacancy notice.
@@ -232,6 +227,5 @@ de:
     phd: Promotionsmöglichkeiten
     student_projects: BSc/MSc-Projekte und Forschungspraktika
     research_visits: Forschungsaufenthalte
-    collaborations: Wildcard-Kooperationen
     funding: Externe Finanzierung
     apply: Bewerbung

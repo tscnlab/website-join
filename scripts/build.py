@@ -34,7 +34,7 @@ REQUIRED = {'title', 'subtitle', 'slug', 'lang', 'location', 'formats', 'primary
 HEADINGS = {'en': ['The question', 'The project', 'What you will do', 'Possible scope'], 'de': ['Die Frage', 'Das Projekt', 'Ihre Aufgaben', 'Möglicher Umfang']}
 PRIVATE = re.compile(r'(^|[/_.-])(private|confidential|protocols|pilot-data|implementation-notes|\.env)([/_.-]|$)', re.I)
 MD = MarkdownIt('commonmark', {'html': False})
-PUBLIC_PAGES = ('index', 'student-projects', 'jobs', 'phd', 'research-visits', 'collaborations', 'about', 'expectations', 'funding', 'apply', 'programmes', '404')
+PUBLIC_PAGES = ('index', 'student-projects', 'jobs', 'phd', 'research-visits', 'about', 'expectations', 'funding', 'apply', 'programmes', '404')
 
 
 def read_project(path: Path) -> dict:

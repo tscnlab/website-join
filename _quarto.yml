@@ -7,7 +7,6 @@ project:
     - jobs.qmd
     - phd.qmd
     - research-visits.qmd
-    - collaborations.qmd
     - about.qmd
     - expectations.qmd
     - funding.qmd
@@ -33,7 +32,7 @@ website:
   site-url: https://join.tscnlab.org
   favicon: assets/favicon.png
   image: /assets/social-preview.png
-  description: Student projects, jobs, PhD opportunities, research visits and collaborations on light, sleep and circadian rhythms.
+  description: Student projects, jobs, PhD opportunities and research visits on light, sleep and circadian rhythms.
   search: false
   open-graph: true
   twitter-card:

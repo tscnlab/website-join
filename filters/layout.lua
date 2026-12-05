@@ -27,7 +27,6 @@ function Pandoc(doc)
     .. nav_link('phd', '/phd.html')
     .. nav_link('student_projects', '/student-projects.html')
     .. nav_link('research_visits', '/research-visits.html')
-    .. nav_link('collaborations', '/collaborations.html')
     .. nav_link('funding', '/funding.html')
     .. '</ul></li>'
     .. nav_link('apply', '/apply.html')

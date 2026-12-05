@@ -2,7 +2,7 @@
 
 The Quarto website for **join.tscnlab.org** provides general guidance about
 student projects, research internships, jobs, doctoral programmes, research
-visits, collaborations and external funding.
+visits and external funding.
 
 Individual project listings and adverts are **not published**. The 27 original
 records in `projects/` remain in the repository as an unpublished source archive.
@@ -50,7 +50,7 @@ the virtual environment activated; hooks use `python3`.
 
 ## Public pages and shared content
 
-- `index.qmd`: overview of the six routes into the unit and programme links.
+- `index.qmd`: overview of the five routes into the unit and programme links.
 - `student-projects.qmd`: general eligibility, location, funding and enquiry
   guidance, plus external internship programmes. The PDF download control must
   stay inside a `.guidance-download` div.
@@ -59,12 +59,12 @@ the virtual environment activated; hooks use `python3`.
 - `jobs.qmd`: vacancies. `en.jobs_status` in `shared/content.yml` supplies the
   shared vacancy status on the home and jobs pages.
 - `phd.qmd`: structured programmes, application dates and funding conditions.
-- `research-visits.qmd` and `collaborations.qmd`: visits and other proposals.
+- `research-visits.qmd`: short research visits and relevant funding routes.
 - `shared/content.yml`: unit name, content date, expectations, funding,
   application guidance and contact addresses. Generated include files in
   `_generated/` must not be edited directly.
 - `filters/layout.lua` and `assets/site.css`: shared layout and presentation.
-  The ten navigation links remain visible without a menu toggle or JavaScript.
+  The nine navigation links remain visible without a menu toggle or JavaScript.
 - `scripts/pdfs.py`: the general guidance PDF renderer.
 
 All opportunities require attendance in person at the agreed host location.
@@ -128,7 +128,7 @@ python scripts/build.py check-output   # validate an existing publication
 python -m unittest discover -s tests -v
 ```
 
-Output checks require the 12 public HTML pages and the general A4 PDF, complete
+Output checks require the 11 public HTML pages and the general A4 PDF, complete
 PDF prose and links, full unit identity, current content dates, internal links
 and anchors, the domain file and an explicit file allowlist. Archived project
 files, titles, slugs and discovery controls are rejected. The tests inject stale
@@ -142,7 +142,7 @@ python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-The browser script checks all 12 routes at 1440, 390 and 320 pixels, always-visible
+The browser script checks all 11 routes at 1440, 390 and 320 pixels, always-visible
 navigation, keyboard access, opportunity/application links, funding anchors and
 the student guidance download. It verifies all old project HTML/PDF URLs return
 404, obsolete search URLs expose no catalogue, and general navigation works
