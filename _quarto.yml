@@ -14,7 +14,6 @@ project:
     - apply.qmd
     - programmes.qmd
     - 404.qmd
-    - projects/*/index.qmd
   pre-render:
     - python3 scripts/build.py prepare
   post-render:
@@ -25,8 +24,8 @@ project:
     - assets/social-preview.png
     - assets/cactus-logo.svg
     - assets/tum-logo.svg
+    - assets/programme-mpk-postech.png
     - assets/site.css
-    - assets/search.js
     - CNAME
     - robots.txt
 website:
@@ -42,6 +41,7 @@ website:
 format:
   html:
     theme: none
+    code-copy: false
     css: /assets/site.css
     toc: false
     title-block-style: none
@@ -52,7 +52,5 @@ format:
     lang: en
     filters:
       - filters/layout.lua
-    include-after-body:
-      - text: '<script src="/assets/search.js" defer></script>'
 execute:
   enabled: false

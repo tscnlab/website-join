@@ -44,3 +44,23 @@ aspect ratios. The marks remain subject to their owners' rights.
   [original SVG](https://www.tum.de/typo3conf/ext/in2template/Resources/Public/Images/Backend/tum-logo.svg).
   SHA-256: `01709a6b770a9ccc21e10d234cc9bbfc0ffd1161416b803377fa74e63836245a`
   This identifies TUM beside the MLST listing; it is not a separate MLST logo.
+
+### Homepage programme marks (5 December 2026)
+
+The TUM PREP homepage entry reuses the unmodified `tum-logo.svg` documented
+above. TUM PREP's [official programme page](https://www.global.tum.de/en/global/prep/)
+uses TUM institutional branding. The nearby programme name identifies PREP;
+the asset is the TUM mark, not a separately designed PREP logo.
+
+`programme-mpk-postech.png` is the unmodified 285 × 79 RGBA PNG used as the
+home/logo image on the [official MPK Junior Fellowship website](https://jf.mpk.or.kr/),
+downloaded on 5 December 2026. It is the MPK institutional mark for the
+Max Planck POSTECH/Korea Research Initiative, which organises the
+Korea-Germany Junior Research Fellowship Programme. Display it on a light
+background at its original aspect ratio. The mark remains subject to its
+owner's rights.
+
+Original image URL:
+https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQdQ4pQikb0OkG-kgP3GqBjFZZ2LxLMQrrTnXuwPsSJCS2T3FHkn6g-PgYf-Zy1aAVkJVBr4_9DhovtY6TfafNRlky9CIgDkM2qKUx7o8fELOk5pSR5FDgnamERdP4gV9fIi1eWpe7f4eUtyOgs-c5-7qyrbOfnLsuRF9vt2n0xjcQvryBZPmjrgWbC8Wsg=w16383
+
+SHA-256: `7eef7ce022605bcdcf85d7a6d521ca6735ff672fdee92cb7819dc42741ed51ab`

@@ -36,13 +36,13 @@ jobs:
         run: |
           python -m pip install -r requirements-dev.txt
           python -m playwright install --with-deps chromium
-      - name: Validate metadata and the canonical logo
+      - name: Validate archived records and the canonical logo
         run: python scripts/build.py validate
-      - name: Render website, generate every PDF and check the complete output
+      - name: Render guidance website and PDF; verify archived adverts are absent
         run: python scripts/build.py build
       - name: Test validation safeguards
         run: python -m unittest discover -s tests -v
-      - name: Check desktop, mobile, search, links and downloads
+      - name: Check desktop, mobile, navigation, guidance download and retired URLs
         run: python scripts/check_browser.py
       - name: Save reviewable build and QA evidence
         uses: actions/upload-artifact@v4

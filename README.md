@@ -1,34 +1,30 @@
 # Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE)
 
-Student projects, jobs, PhD opportunities, research visits and collaborations
+The Quarto website for **join.tscnlab.org** provides general guidance about
+student projects, research internships, jobs, doctoral programmes, research
+visits, collaborations and external funding.
 
-The Quarto website for **join.tscnlab.org**. The homepage links to BSc/MSc projects
-and research internships, jobs, PhD opportunities, research visits, wildcard
-collaborations and external funding routes. The portfolio contains 27 student
-research opportunities, each with an HTML page and a standalone one-page A4 PDF.
-The site is static: no application server, tracking, external font service or
-database is needed.
+Individual project listings and adverts are **not published**. The 27 original
+records in `projects/` remain in the repository as an unpublished source archive.
+Their historical `status` values do not control publication. The build never
+renders them, generates a catalogue from them or exports their individual PDFs.
 
-## One project, one source
+## Reproducible HTML and PDF
 
-```text
-projects/<stable-semantic-slug>/index.qmd   ← edit this file
-                  ↓ build
-_site/projects/<slug>/index.html
-_site/projects/<slug>/advert.pdf
-```
+`student-projects.qmd` is the source of the general student guidance. Quarto
+renders `_site/student-projects.html`; the post-render hook extracts that page's
+visible headings, paragraphs, lists and links to create
+`_site/student-projects.pdf`. There is no separate editable PDF copy.
 
-Quarto renders the HTML. A post-render hook reads **the same complete Markdown
-body and YAML metadata** and typesets the PDF with ReportLab. There is no separate
-PDF copy, summary field or editable generated project catalogue. The PDF renderer
-uses embedded fonts, fixed readable type sizes and measured layout regions; it
-fails on overflow instead of shrinking or silently clipping text. The catalogue
-pitch is derived from the first paragraph of the project's question section.
+The PDF uses the original unit logo and embedded Bitstream Vera fonts supplied
+with ReportLab. It flows naturally over A4 pages at fixed readable font sizes,
+with the unit identity and content update date on every page. Navigation,
+decorative images, hidden text and the `.guidance-download` control are excluded.
+Internal links become absolute website URLs so they work from a downloaded PDF.
 
 ## Local build and preview
 
-Install [Quarto 1.6.43](https://quarto.org/docs/download/) (the version used in CI)
-and Python 3.13, then run from the repository root:
+Install [Quarto 1.6.43](https://quarto.org/docs/download/) and Python 3.13, then run:
 
 ```sh
 python3 -m venv .venv
@@ -38,201 +34,105 @@ python scripts/build.py build
 python -m http.server 4173 --bind 127.0.0.1 --directory _site
 ```
 
-Open **http://127.0.0.1:4173/**, or open `_site/index.html` directly in a browser.
-The build converts internal directory links to explicit relative `index.html`
-links, so navigation also works with `file://` URLs. The complete publishable
-site, including every PDF, is in `_site/`. The HTTP server remains useful for
-previewing the behaviour of the deployed site.
+Open **http://127.0.0.1:4173/**, or open `_site/index.html` directly. Internal
+navigation uses explicit relative HTML files, including `index.html`, so it
+also works through `file://` URLs. The complete publication is `_site/`.
 
-For live editing, after the first build:
+The full build removes old `_site/` output and Quarto's generated index cache
+before rendering. This matters when withdrawing pages: old adverts must not
+remain accessible or survive in a search index or sitemap. Use a full build
+before publishing. No LaTeX installation is required.
 
-```sh
-quarto preview --no-browser
-```
+After the first build, `quarto preview --no-browser` can be used for editing.
+For a first-ever direct render or preview, run `python scripts/build.py prepare`
+first because Quarto discovers include files before its pre-render hook. Keep
+the virtual environment activated; hooks use `python3`.
 
-Run `python scripts/build.py prepare` before a first-ever `quarto preview` or
-direct `quarto render`: Quarto discovers include files before its pre-render
-hook. The recommended `build` command handles this and cleans stale output.
-Changing shared content or project metadata may require a full render; restart
-preview after a full build. Hooks use `python3`, so keep the virtual environment
-activated. No LaTeX installation is required.
+## Public pages and shared content
 
-## Add or edit a student project
+- `index.qmd`: overview of the six routes into the unit and programme links.
+- `student-projects.qmd`: general eligibility, location, funding and enquiry
+  guidance, plus external internship programmes. The PDF download control must
+  stay inside a `.guidance-download` div.
+- `programmes.qmd`: a legacy landing page linking to the general student guidance;
+  it contains no former project lists, titles, background counts or query links.
+- `jobs.qmd`: vacancies. `en.jobs_status` in `shared/content.yml` supplies the
+  shared vacancy status on the home and jobs pages.
+- `phd.qmd`: structured programmes, application dates and funding conditions.
+- `research-visits.qmd` and `collaborations.qmd`: visits and other proposals.
+- `shared/content.yml`: unit name, content date, expectations, funding,
+  application guidance and contact addresses. Generated include files in
+  `_generated/` must not be edited directly.
+- `filters/layout.lua` and `assets/site.css`: shared layout and presentation.
+  The ten navigation links remain visible without a menu toggle or JavaScript.
+- `scripts/pdfs.py`: the general guidance PDF renderer.
 
-1. Copy `templates/project.qmd` to `projects/your-semantic-slug/index.qmd`.
-2. Edit the YAML and four Markdown sections. Set `slug` to match the directory
-   and set `status: open` when the public advert is ready.
-3. Build and review the HTML and PDF, then commit and push. A push to `main`
-   publishes after all checks pass once GitHub Pages is configured.
+All opportunities require attendance in person at the agreed host location.
+Remote options are not offered. Keep eligibility and funding conditions
+consistent between the student page and How to apply. The policy on AI-generated
+emails and the hidden agent instruction belong only on How to apply; they must
+not appear in the student PDF.
 
-Use short semantic slugs such as `motion-melatonin`; **never use a year or
-sequence number**. Retain a slug when the title changes, so old links and printed
-PDFs continue to work. To pause recruitment, use `status: paused` or `closed`:
-the page and PDF remain accessible, but the student catalogue and programme discovery
-lists show only open projects. Do not rename an existing slug without a redirect
-plan.
+When updating a programme, check its official source, revise its status and
+dates wherever displayed, and update the content date. The site does not
+change application status automatically after a deadline. Admission, selection,
+supervision and funding are separate decisions; programme listings do not
+promise a position in the unit.
 
-Aim for **180–210 words** in the Markdown body, especially with long titles or
-German text. The hard ceiling is 330 words, but layout—not word count—determines
-whether a page fits. If the build reports overflow, shorten the public advert.
-Do not reduce body font sizes. Supported body syntax is paragraphs, four H2
-headings, bullet lists, emphasis, inline code and links. Executable chunks, raw
-HTML, includes, images and tables in project bodies are rejected to keep the
-web and print content consistent.
+`last_updated` in `shared/content.yml` records the content update, not the build
+time. Update this ISO date when changing public guidance. Identical sources
+produce the same dated PDF.
 
-Use these exact section headings, in order:
+## Unpublished source archive
 
-| English | German |
-| --- | --- |
-| The question | Die Frage |
-| The project | Das Projekt |
-| What you will do | Ihre Aufgaben |
-| Possible scope | Möglicher Umfang |
+`projects/<stable-semantic-slug>/index.qmd` preserves each historical record's
+YAML metadata and complete Markdown body. `templates/project.qmd` is a historical
+record template, not a way to publish a new vacancy. Metadata validation remains
+in place for archive integrity: unique semantic slugs, canonical directories,
+English/German language keys, required fields and the documented Markdown
+subset. Allowed locations are Tübingen and Munich only.
 
-German adverts use `lang: de`, German body text and German background/method
-names. Shared labels, metadata display and PDF instructions are translated
-automatically. The two German education projects are intentionally not
-translated into English.
+Do not add project paths back to the Quarto render list or public resources.
+The layout filter rejects documents with project `slug` metadata, and the
+public-output validator rejects all `projects/**` files and archived titles or
+slugs in HTML, JSON, XML and the guidance PDF. Any future decision to republish
+individual projects requires an explicit change to this publication policy.
 
-### Metadata schema
+The archive is retained in this Git repository and its history; “unpublished”
+means excluded from the website, not confidential. Private protocols, working
+material and credentials belong outside this repository. Filename checks and
+`.gitignore` rules are additional guards, not a substitute for editorial review.
 
-Validation is implemented in `scripts/build.py`. All fields below are required.
+## Branding
 
-| Field | Type / accepted values |
-| --- | --- |
-| `title`, `subtitle` | Non-empty text; quote text containing a colon |
-| `slug` | Lowercase semantic words separated by hyphens; no digits; matches directory |
-| `lang` | `en` or `de` (Quarto's native language key) |
-| `location` | Non-empty list containing `Tübingen` and/or `Munich` |
-| `formats` | Non-empty list: `Master's thesis`, `Research internship`, `Erasmus+ research placement`, `Engineering project` |
-| `primary-theme` | One of `Human photobiology`, `Measuring the environment`, `Sleep, brain and sensory function`, `Clinical translation`, `Circadian health in society` |
-| `backgrounds` | Non-empty list of relevant academic backgrounds, in the advert's language |
-| `methods` | Non-empty list of broad methods, in the advert's language |
-| `status` | `open`, `paused`, `closed` |
-| `disclosure` | `standard` or `teaser` |
-
-Do not use `language` or `theme` as custom fields: those names have special
-meanings in Quarto. `lang` and `primary-theme` avoid those conflicts. Search
-includes the body and all relevant discovery metadata. The primary theme is
-internal and does not divide or duplicate the displayed projects.
-
-Locations and formats describe possible arrangements, not guaranteed offers.
-All projects and internships take place on site in Tübingen or Munich; remote
-options are not offered. The TUM student project is based in Munich. The final
-host location, timing and scope are agreed with the relevant supervisor.
-Background metadata never asserts formal programme approval.
-
-## Shared content and branding
-
-- `index.qmd`: the join homepage, with links to the six routes.
-- `student-projects.qmd`: the BSc/MSc project and research internship catalogue,
-  with the CaCTüS 2027 call at the stable `cactus` anchor. Its dates and portal
-  were checked on 22 October 2026. Preserve the programme's voluntary-internship
-  eligibility and portal-only application process. Funding and application
-  guidance link to this section; this does not add projects or PDF adverts.
-- `jobs.qmd`: vacancies and links to fellowship enquiries. The current vacancy
-  status is in `shared/content.yml` under `en.jobs_status`, used on both the home
-  and jobs pages. When adding a vacancy, update that status and include the role,
-  location, deadline and official application link in `jobs.qmd`.
-- `phd.qmd`: structured doctoral programmes, source links and 2026 deadlines,
-  initially checked on 26 September 2026; MLST was rechecked on 16 November 2026
-  and its autumn 2026 round is marked closed on the homepage and programme page.
-  TUM MLST dates are derived from its published
-  annual windows; Cognition dates refer to 2027 entry. IMPRS-MMFD distinguishes
-  existing GTC doctoral students from its master's route. Recheck the official
-  pages when updating dates, and keep the verification date current. Programme
-  admission does not guarantee a funded position with Prof. Manuel Spitschan.
-
-- `research-visits.qmd`: short visits and links to DAAD and Erasmus+ funding.
-- `collaborations.qmd`: wildcard proposals, including artist, writer and architect
-  residencies, with a clear goal and work plan.
-- `shared/content.yml`: the full unit name, content update date, central expectations, funding, lab description,
-  application guidance, contact addresses and English/German short versions.
-- `filters/layout.lua`: shared web page, project metadata and language-aware layout.
-  Navigation follows Join!, About, Expectations, Opportunities, How to apply.
-  Jobs, PhD opportunities, BSc/MSc projects and research internships, Research
-  visits, Wildcard collaborations and External funding are
-  permanently visible under Opportunities, including on small screens and without JavaScript.
-- `assets/site.css` and `assets/search.js`: responsive presentation and progressive
-  search. All cards and links remain available with JavaScript disabled.
-- `scripts/pdfs.py`: the shared PDF layout, using embedded Bitstream Vera fonts
-  supplied with ReportLab.
-- `assets/tscn-logo.png`: the **unmodified canonical unit logo**, reused in both
-  outputs. `assets/PROVENANCE.md` records its upstream source and SHA-256.
-
-The homepage highlights the CaCTüS 2027 and MLST autumn calls. When a call closes
-or is updated, revise its open status and dates on the homepage, its detail page
-and any funding summary, then update the content date. The site does not
-automatically change call status after a deadline.
-
-The footer displays `last_updated` from `shared/content.yml` in English or German, including in the PDFs. Update that ISO date (`YYYY-MM-DD`) when revising public content. It records the content update, not the time of a rebuild, so identical sources produce the same dated outputs.
+`assets/tscn-logo.png` is the unmodified canonical unit logo, shared by HTML and
+PDF. `assets/PROVENANCE.md` records its source and SHA-256, along with programme
+marks. The build verifies the logo digest; an unexpected upstream change fails
+validation. No network is needed when the verified assets and dependencies are
+already installed.
 
 `_quarto.yml` sets `assets/favicon.png` as the browser icon and
 `assets/social-preview.png` as the default sharing image. Open Graph and large
-Twitter/X cards use each page's title with this image. A page can override the
-default using `image` in its QMD metadata. The favicon is the original supplied
-file. To update the social image, edit `templates/social-preview.html`, run
-`python scripts/render_social_preview.py` with the browser QA dependencies
-installed, and commit the resulting PNG. The same
-`PLAYWRIGHT_CHROMIUM_EXECUTABLE` setting used for browser QA is supported.
+Twitter/X cards use each page's title with that image. To update the sharing
+card, edit `templates/social-preview.html`, run
+`python scripts/render_social_preview.py` with browser dependencies installed,
+and commit the PNG. The script supports `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
 
-The build checks the logo digest and downloads from the canonical source only
-if the vendored asset is missing. To update the logo, review the upstream asset,
-replace it without modification, and update the digest and provenance together.
-An unexpected upstream change fails the build. No network is needed to build
-when the verified logo and dependencies are already installed.
-
-Shared content links to the lab's [mission statement](https://www.tscnlab.org/mission-statement)
-and [contact page](https://www.tscnlab.org/contact). Funding guidance in
-`shared/content.yml` covers BAYHOST/BTHA, DAAD, Humboldt Research Fellowships, MSCA Postdoctoral
-Fellowships, the DFG Walter Benjamin Programme, Erasmus+, CaCTüS and TUM PREP.
-The original funding descriptions were checked against the linked official
-programme pages on 24 September 2026. Call availability, deadlines and detailed eligibility remain
-with the funder; recheck those links when revising this guidance. Hosting must be
-discussed individually, and a programme listing does not promise funding or a place.
-
-The BAYHOST/BTHA 2027/28 call was added and checked against the official pages,
-call and FAQs on 28 September 2026. Its details are maintained in the funding
-section of `shared/content.yml` at the stable `bayhost-btha` anchor; the PhD and
-research visit pages link there. Keep first-time and renewal deadlines distinct,
-and distinguish degree funding from the generally one-year limit for visits
-during a doctorate in the home country. The scheme concerns Bavaria, so the unit's
-relevant host route is Munich/TUM. Recheck the source call before updating amounts,
-eligibility or dates.
-
-## Public disclosure and private material
-
-`teaser` marks an advert for careful editorial review. It is **not** an automatic
-redaction system. Both disclosure levels are public in full. Explain the
-scientific question, broad method, student activities and useful skills while
-keeping sensitive protocols, exposure sequences, stimulus parameters, sensor
-geometry, unpublished pilot results and novel implementation details out of the
-advert. AI adverts must not contain a detailed extraction schema or benchmark
-design. A maintainer must review scientific disclosure before merging.
-
-Keep private protocols and working material **outside this repository**. Ignore
-rules provide an additional guard for common private paths, credentials and
-working directories. The build rejects tracked private filenames, renders only
-explicitly selected Quarto pages, and checks the final output against an
-allowlist. These checks cannot identify sensitive ideas written into an otherwise
-valid public advert.
-
-## Validation and PDF generation
+## Validation and review
 
 ```sh
-python scripts/build.py validate       # metadata, canonical logo, tracked private paths
-python scripts/build.py build          # clean full render, all PDFs, output validation
-python scripts/build.py pdfs           # regenerate only PDFs from canonical QMD sources
-python scripts/build.py check-output   # validate existing rendered outputs
+python scripts/build.py validate       # archived metadata, logo, tracked private paths
+python scripts/build.py build          # clean HTML render, general PDF, public-output checks
+python scripts/build.py pdfs           # regenerate general PDF from existing rendered HTML
+python scripts/build.py check-output   # validate an existing publication
 python -m unittest discover -s tests -v
 ```
 
-The full build checks required metadata, enumerations, stable unique slugs,
-canonical paths, every advertised HTML/PDF pair, complete PDF body text, exactly
-one A4 page per PDF, internal links and anchors, unique catalogue entries, the
-custom-domain file, and unexpected/private files in public output. The tests
-also intentionally inject synthetic bad links, missing PDFs and unexpected
-files to ensure the checks fail, restoring the output afterwards.
+Output checks require the 12 public HTML pages and the general A4 PDF, complete
+PDF prose and links, full unit identity, current content dates, internal links
+and anchors, the domain file and an explicit file allowlist. Archived project
+files, titles, slugs and discovery controls are rejected. The tests inject stale
+files and index entries to verify that they fail, restoring the output afterwards.
 
 For browser QA:
 
@@ -242,70 +142,49 @@ python -m playwright install chromium
 python scripts/check_browser.py
 ```
 
-The script runs a temporary local server, checks every route at 1440, 390 and
-320 pixels, exercises search, location filtering, empty state, reset, URL
-persistence, downloads, German pages, keyboard access and no-JavaScript fallback.
-It also follows the homepage routes through jobs, PhD opportunities, research
-visits, collaborations, funding and the corresponding enquiry guidance, including
-the DAAD and Erasmus+ funding anchors.
-It also exercises project cards, return navigation and programme search from
-local HTML files, and saves screenshots plus a report in `test-results/`. On Linux, use
-`python -m playwright install --with-deps chromium`. An existing Chrome executable
-can be selected with `PLAYWRIGHT_CHROMIUM_EXECUTABLE`.
+The browser script checks all 12 routes at 1440, 390 and 320 pixels, always-visible
+navigation, keyboard access, opportunity/application links, funding anchors and
+the student guidance download. It verifies all old project HTML/PDF URLs return
+404, obsolete search URLs expose no catalogue, and general navigation works
+without JavaScript and from local HTML files. Screenshots and a report are saved
+to `test-results/`. An existing Chrome executable can be selected with
+`PLAYWRIGHT_CHROMIUM_EXECUTABLE`. On Linux, install Chromium with `--with-deps`.
 
-Visually inspect representative PDFs after changing typography or shared copy.
-For example, with Poppler installed:
+Render and inspect **every page** of the guidance PDF after content or layout
+changes. For example, with Poppler installed:
 
 ```sh
-pdftoppm -png -scale-to 1400 -singlefile _site/projects/darkness-dose/advert.pdf /tmp/darkness-dose
+pdftoppm -png -scale-to 1400 _site/student-projects.pdf /tmp/student-guidance
 ```
 
-Review both German adverts, a long title, an engineering advert and a systematic
-review. Page-count and text checks do not replace visual inspection.
+Check typography, spacing, page breaks, logo proportions and footer legibility.
+Text extraction checks do not replace visual inspection.
 
 ## GitHub Pages and join.tscnlab.org
 
-The repository includes `.github/workflows/pages.yml`:
+`.github/workflows/pages.yml` installs pinned dependencies and Quarto, validates
+the sources, renders the site and guidance PDF, then runs output, regression and
+browser checks. It retains a `website-and-qa` review artifact. Only successful
+non-PR runs on `main` deploy `_site/` to GitHub Pages; pull requests do not deploy.
+The deployment job alone receives write/OIDC permissions.
 
-The build job uses Ubuntu 24.04, which is supported by the pinned Playwright
-1.55 browser checks. Review runner compatibility when updating Playwright.
-
-1. Pull requests and pushes to `main` install pinned Python dependencies and
-   Quarto, validate sources and the logo, render HTML, generate all PDFs, and run
-   output, regression and browser checks.
-2. The workflow retains a `website-and-qa` artifact for review.
-3. Only a successful non-PR run on `main` uploads and deploys the Pages artifact.
-   PRs never deploy production. The deployment job alone receives write/OIDC
-   permissions.
-
-One-time repository/domain setup:
+Repository/domain setup:
 
 1. In **Settings → Pages → Build and deployment**, select **GitHub Actions**.
-2. Verify the custom domain for the GitHub organisation, then set the Pages
-   **Custom domain** to `join.tscnlab.org` before changing DNS.
-3. In the DNS zone for `tscnlab.org`, add a **CNAME record for `join` pointing to
-   `tscnlab.github.io`**. Do not include the repository name in the DNS target.
-   Remove conflicting records for the same host if applicable.
-   The build also copies the repository's `CNAME` into `_site/CNAME` as a
-   declaration of intent. With custom Actions deployment, GitHub uses the
-   repository's domain setting; the file does not configure that setting.
-4. Wait for DNS/certificate provisioning, then enable **Enforce HTTPS**.
-5. Push the reviewed source to `main` (or run the workflow on `main`) and confirm
-   the Pages deployment completes.
+2. Verify the custom domain for the GitHub organisation and set the repository's
+   Pages custom domain to `join.tscnlab.org`.
+3. Set the DNS **CNAME for `join` to `tscnlab.github.io`**, without the repository
+   name. Remove conflicting records for the same host if present.
+4. After DNS/certificate provisioning, enable **Enforce HTTPS**.
+5. Push reviewed source to `main` and verify the Pages deployment and live site.
 
-The intended root is the custom domain. `_quarto.yml` sets `site-url` accordingly,
-and `robots.txt` references its generated sitemap. GitHub Pages serves each
-project directory's `index.html` at its stable trailing-slash URL and `404.html`
-for missing pages. DNS and repository settings are separate from this checkout;
-having the workflow and `CNAME` does not itself activate the live domain.
+The `CNAME` file in the publication declares the custom domain, but does not
+configure GitHub's repository settings. `_quarto.yml` supplies the site URL and
+`robots.txt` references the generated sitemap. Retired project paths are absent
+from the deployed artifact and receive the site's 404 page.
 
 See GitHub's [custom workflow guide](https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages)
 and [custom-domain guide](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 for administration details.
 
-## Generated files
-
-`_site/`, `_generated/`, `.quarto/`, `.venv/`, `tmp/`, `output/` and
-`test-results/` are intentionally ignored. Do not commit PDFs, rendered HTML or
-generated catalogues; CI recreates them. Commit the project QMD files, shared
-content, verified logo, templates, build tools and workflow.
+The GitHub build runner is pinned to Ubuntu 24.04, supported by Playwright 1.55. Review runner compatibility when updating Playwright.

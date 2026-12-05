@@ -27,6 +27,19 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 
 /* Keep programme details readable alongside the wider project catalogue. */
 .programme-call{max-width:790px;margin-bottom:32px}
+.programme-directory{border-top:1px solid var(--line);margin-top:48px;padding-top:12px}
+.programme-directory>p{max-width:790px;color:var(--muted);font-size:15px}
+.programme-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}
+.programme-card{min-width:0}
+.programme-card h3{font:400 23px/1.3 var(--serif);margin:18px 0 12px}
+.programme-card p{font-size:14px;color:var(--muted)}
+.programme-logo-area{height:128px;display:flex;align-items:center}
+.programme-logo-area>img{max-width:100%;height:auto}
+.programme-logo-area--mpk{background:white;padding:14px;border:1px solid var(--line);border-radius:3px}
+.guidance-download{margin-top:30px}
+.guidance-download .pdf-link{display:inline-block}
+@media(max-width:950px){.programme-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.programme-links{grid-template-columns:1fr;gap:26px}}
 /* Original white programme/institution marks retain their colours and proportions. */
 .programme-heading{display:flex;align-items:center;gap:24px;margin:32px 0 24px}
 .programme-heading h2,.programme-heading h3{margin:0}

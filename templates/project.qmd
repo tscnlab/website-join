@@ -1,4 +1,5 @@
 ---
+# Historical project-record template. Individual records are not published.
 title: 'Replace with a compelling research question'
 subtitle: 'Replace with a concise explanation of the focus.'
 slug: your-semantic-slug
@@ -28,4 +29,4 @@ Describe the broad approach and the contribution. For sensitive projects, explai
 
 ## Possible scope
 
-Explain how a thesis or placement could be scoped and mention any specific background needed. Do not repeat standard expectations or funding text. Set status to open when the advert is ready to appear in the catalogue.
+Explain how a thesis or placement could be scoped and mention any specific background needed. Do not repeat standard expectations or funding text. Status is historical metadata only; no value publishes a project record.

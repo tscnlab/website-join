@@ -1,6 +1,6 @@
 ---
 title: PhD opportunities
-description: Doctoral positions and structured programmes, with 2026 application deadlines and information about supervision and funding.
+description: Doctoral positions and structured programmes, with current call status and information about supervision and funding.
 ---
 
 # PhD opportunities
@@ -9,9 +9,9 @@ PhD positions in the Translational Sensory & Circadian Neuroscience Unit (MPS/TU
 
 **Admission to a programme does not guarantee a position working with Prof. Manuel Spitschan.** A PhD in the unit depends on a suitable project, supervision capacity and confirmed funding. Funding arrangements differ between programmes, as outlined below.
 
-## Structured programmes: 2026 deadlines
+## Structured programmes
 
-Dates initially checked on **26 September 2026** against the linked official pages; the MLST application window was rechecked on **16 November 2026**. Check the programme's current instructions before applying; application deadlines and the year of entry are not necessarily the same.
+**The 2026 application rounds listed below are closed.** Status checked on **5 December 2026** against the linked official pages. Check the programme's current instructions for subsequent calls; an application deadline and the year of entry are not necessarily the same.
 
 ::: {.programme-heading}
 ```{=html}
@@ -21,31 +21,28 @@ Dates initially checked on **26 September 2026** against the linked official pag
 ### TUM Medical Life Science and Technology (MLST) {#tum-medical-life-science-and-technology-mlst}
 :::
 
-**Applications for the autumn 2026 round are closed.** The deadline was 15 November 2026, 23:59 CET. See the programme's application instructions for future application windows.
+**The 2026 application rounds are closed.** The autumn deadline was **15 November 2026, 23:59 CET**; the TUM Guest ID deadline was **10 November 2026**. The spring round closed on 15 May 2026.
 
-The programme publishes two annual application windows. The corresponding dates for 2026 are:
+The programme publishes recurring spring and autumn application windows. Consult its current instructions for the next round; no separately dated 2027 call was confirmed in this update.
 
-- **Autumn: 15 October–15 November 2026, closing at 23:59 CET (closed).** The TUM Guest ID request window ran from 1 October to **10 November 2026, 23:59 CET**.
-- **Spring: 15 April–15 May 2026, closing at 23:59 CEST (closed).** The Guest ID deadline was 10 May.
-
-Applications are submitted through DocGS during the programme's application windows. MLST does not provide its own funding: the research group must confirm funding, and final admission requires a laboratory position.
+Applications use DocGS during the published application windows. MLST does not provide its own funding: the research group must confirm funding, and final admission requires a laboratory position.
 
 [MLST application instructions and DocGS access →](https://mgc.mh.tum.de/en/node/3909) · [TUM Guest ID guidance](https://mgc.mh.tum.de/de/tum-guest-id)
 
 ### Max Planck School of Cognition
 
-**Deadline: 1 December 2026, for entry in September 2027.** The application window opened on 1 September 2026. The same deadline applies to referees' submissions.
+**Applications for September 2027 entry are closed. The deadline was 1 December 2026**, including referees' submissions.
 
-This is a funded doctoral programme, but admission does not allocate a place in a particular laboratory. Submit the application through the school's online portal. Its instructions ask applicants to identify potential supervising fellows without contacting them before admission.
+This is a funded doctoral programme, but admission does not allocate a place in a particular laboratory. Future applications must follow the school's own process, including its rules on contacting potential supervising fellows.
 
 [Cognition application instructions](https://cognition.maxplanckschools.org/en/application) · [Max Planck Schools application dates](https://www.maxplanckschools.org/en/application)
 
 ### IMPRS for the Mechanisms of Mental Function and Dysfunction (IMPRS-MMFD)
 
-This programme is linked to the Graduate Training Centre of Neuroscience (GTC) in Tübingen. Its two entry routes have different deadlines:
+This programme is linked to the Graduate Training Centre of Neuroscience (GTC) in Tübingen. Both 2026 entry routes are now closed:
 
-- **PhD route: 26 October 2026.** Applications opened on 14 September. Applicants must already be enrolled in the GTC doctoral programme; this is not an application for a vacant PhD position.
-- **Master's route: 1 December 2026.** Applications open on 27 October. This route is for eligible GTC master's students progressing towards doctoral research.
+- **PhD route closed on 26 October 2026.** Applicants must already be enrolled in the GTC doctoral programme; this is not an application for a vacant PhD position.
+- **Master's route closed on 1 December 2026.** This route is for eligible GTC master's students progressing towards doctoral research.
 
 For selected master's students, IMPRS funding covers the final master's semester and first PhD year; subsequent funding comes from the host laboratory. The doctoral route supports students already undertaking their PhD. Discuss the applicable funding arrangements with the programme and host.
 
@@ -53,7 +50,7 @@ For selected master's students, IMPRS funding covers the final master's semester
 
 ## External scholarships
 
-For doctoral research in Munich / TUM, eligible applicants can consider the [BAYHOST / BTHA Bavaria scholarships for 2027/28](funding.qmd#bayhost-btha). The funding page lists the application deadline, eligible citizenships, award and application routes. A scholarship application is separate from admission to a doctoral programme and agreement on supervision.
+The [BAYHOST / BTHA Bavaria scholarships for 2027/28](funding.qmd#bayhost-btha) closed to first-time applicants on **1 December 2026**. Renewals for existing scholarship holders have a separate deadline of **28 February 2027**. The funding page gives the programme details and application routes for work in Munich / TUM. A scholarship application is separate from admission to a doctoral programme and agreement on supervision.
 
 ## Applying
 

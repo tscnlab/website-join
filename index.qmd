@@ -26,9 +26,9 @@ All opportunities require attendance in person at the agreed host location. Remo
 
 BSc/MSc projects and research internships on light, sleep and circadian rhythms. Topics span experiments, evidence synthesis, engineering and social research.
 
-**CaCTüS 2027 applications are open until 16 November 2026.** [Internship call and application →](student-projects.qmd#cactus)
+We generally consider students enrolled at universities in Germany. Students coming from abroad need secured funding.
 
-[Browse projects →](student-projects.qmd)
+[Theses and internships →](student-projects.qmd)
 :::
 
 ::: {.join-option}
@@ -43,8 +43,6 @@ BSc/MSc projects and research internships on light, sleep and circadian rhythms.
 ## PhD opportunities
 
 Doctoral positions are usually advertised under Jobs. Structured programmes offer additional routes, subject to supervision and funding.
-
-**MLST autumn 2026 applications are closed.** The deadline was 15 November 2026, 23:59 CET. [MLST programme details →](phd.qmd#tum-medical-life-science-and-technology-mlst)
 
 [PhD programmes and deadlines →](phd.qmd)
 :::
@@ -71,6 +69,62 @@ Other proposals, including an artist, writer or architect in residence, are cons
 DAAD, Humboldt and other programmes may support a research stay or fellowship. Contact us to discuss your proposed research and a possible host arrangement.
 
 [Funding and fellowships →](funding.qmd)
+:::
+:::
+
+::: {.programme-directory}
+## Programmes
+
+Programme selection, funding and host arrangements are separate from an enquiry to the unit. Participation does not guarantee a place here. Status checked on **5 December 2026**.
+
+::: {.programme-links}
+::: {.programme-card}
+```{=html}
+<div class="programme-logo-area"><span class="programme-mark programme-mark--tum"><img src="assets/tum-logo.svg" alt="Technical University of Munich" width="88" height="46"></span></div>
+```
+
+### [TUM MLST](phd.qmd#tum-medical-life-science-and-technology-mlst)
+
+Medical Life Science and Technology PhD programme.
+
+**2026 rounds closed.** See the programme instructions for subsequent calls.
+:::
+
+::: {.programme-card}
+```{=html}
+<div class="programme-logo-area"><span class="programme-mark"><img src="assets/cactus-logo.svg" alt="CaCTüS internship programme" width="108" height="107"></span></div>
+```
+
+### [CaCTüS](student-projects.qmd#cactus)
+
+Summer research internships in Tübingen and Stuttgart.
+
+**2027 applications closed.** The 2028 round opens in autumn 2027.
+:::
+
+::: {.programme-card}
+```{=html}
+<div class="programme-logo-area"><span class="programme-mark programme-mark--tum"><img src="assets/tum-logo.svg" alt="Technical University of Munich" width="88" height="46"></span></div>
+```
+
+### [TUM PREP](student-projects.qmd#tum-prep)
+
+Summer research placements for students from partner institutions.
+
+**2027 applications closed** on 15 November 2026.
+:::
+
+::: {.programme-card}
+```{=html}
+<div class="programme-logo-area programme-logo-area--mpk"><img src="assets/programme-mpk-postech.png" alt="Max Planck POSTECH/Korea Research Initiative" width="200" height="55"></div>
+```
+
+### [MPK–POSTECH](student-projects.qmd#mpk-postech)
+
+Korea–Germany Junior Research Fellowship Programme.
+
+**Student recruitment planned for February–March 2027 (tentative).**
+:::
 :::
 :::
 

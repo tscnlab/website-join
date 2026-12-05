@@ -1,9 +1,9 @@
 ---
-title: Projects by academic background
+title: Student project guidance
 ---
 
-# Projects by academic background
+# Student project guidance
 
-The backgrounds below are suggestions for discovering projects, not formal approval by a university or degree programme. Check assessment, supervision and credit requirements with your home institution before agreeing a project. Related experience can be just as relevant as the name of your degree.
+This page previously listed individual projects by academic background. Those listings are no longer published.
 
-{{< include _generated/programmes.md >}}
+For current information about BSc/MSc theses and research internships, including eligibility, funding and how to enquire, see the [student guidance page](student-projects.qmd).
