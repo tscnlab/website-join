@@ -157,7 +157,7 @@ def pdfs() -> None:
     from pdfs import render_guidance_pdf
     ensure_logo()
     render_guidance_pdf(OUT / 'student-projects.html', shared(), LOGO, OUT / 'student-projects.pdf')
-    print('Generated general student guidance PDF; no individual adverts are published.')
+    print('Generated general student guidance PDF; archived student adverts remain unpublished.')
 
 
 def norm(text: str) -> str:
@@ -266,7 +266,8 @@ def validate_output() -> None:
                     errors.append(f'Broken anchor: {path.relative_to(OUT)} -> {value}')
     # Public output is an allowlist, not a copy of the repository.
     root_files = {name + '.html' for name in PUBLIC_PAGES} | {'student-projects.pdf','CNAME','robots.txt','sitemap.xml','search.json','.nojekyll'}
-    assets = {'assets/tscn-logo.png','assets/favicon.png','assets/social-preview.png','assets/cactus-logo.svg','assets/tum-logo.svg','assets/programme-mpk-postech.png','assets/site.css'}
+    assets = {'assets/tscn-logo.png','assets/favicon.png','assets/social-preview.png','assets/cactus-logo.svg','assets/tum-logo.svg','assets/programme-mpk-postech.png','assets/site.css',
+              'assets/jobs/20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf'}
     for path in OUT.rglob('*'):
         if path.is_symlink(): errors.append(f'Symlink in public output: {path}')
         if not path.is_file(): continue
@@ -291,7 +292,7 @@ def validate_output() -> None:
         if soup.select('.project-card, #project-search, #location-filter, .programme-list'):
             errors.append(f'Retired project discovery UI in {path.name}')
     if errors: raise ValueError('\n'.join(errors))
-    print(f'PASS: {len(pages)} guidance HTML pages, complete A4 guidance PDF and links, no individual adverts, public-file allowlist.')
+    print(f'PASS: {len(pages)} guidance HTML pages, complete A4 guidance PDF and links, no archived student adverts, public-file allowlist.')
 
 
 

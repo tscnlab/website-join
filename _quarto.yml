@@ -13,6 +13,8 @@ project:
     - apply.qmd
     - programmes.qmd
     - 404.qmd
+    - "!output/"
+    - "!tmp/"
   pre-render:
     - python3 scripts/build.py prepare
   post-render:
@@ -24,9 +26,12 @@ project:
     - assets/cactus-logo.svg
     - assets/tum-logo.svg
     - assets/programme-mpk-postech.png
+    - assets/jobs/20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf
     - assets/site.css
     - CNAME
     - robots.txt
+    - "!output/**"
+    - "!tmp/**"
 website:
   title: Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE)
   site-url: https://join.tscnlab.org

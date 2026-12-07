@@ -1,5 +1,5 @@
 unit_name: Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE)
-last_updated: '2026-12-05'
+last_updated: '2026-12-07'
 site_url: https://join.tscnlab.org
 lab_url: https://www.tscnlab.org/
 mission_url: https://www.tscnlab.org/mission-statement
@@ -25,7 +25,7 @@ en:
   enquiry: Enquiries welcome
   paused: Enquiries paused
   closed: Currently closed
-  jobs_status: There are currently no advertised job vacancies.
+  jobs_status: 'Applications open: PhD position in human visual and circadian neuroscience. Apply by 26 February 2027.'
   nav:
     home: Join!
     about: About

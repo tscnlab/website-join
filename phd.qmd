@@ -5,7 +5,9 @@ description: Doctoral positions and structured programmes, with current call sta
 
 # PhD opportunities
 
-PhD positions in the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE) are usually advertised under [Jobs](jobs.qmd). Structured doctoral programmes may provide another route.
+PhD positions in the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE) are advertised under [Jobs](jobs.qmd). Structured doctoral programmes may provide another route.
+
+**Current vacancy:** [PhD position in human visual and circadian neuroscience — How daylight tunes sensory function](jobs.qmd#human-visual-and-circadian-neuroscience). This four-year position is paid at E13 (75%), with a start date from **1 June 2027**. Apply by **26 February 2027** using the instructions in the vacancy notice.
 
 **Admission to a programme does not guarantee a position working with Prof. Manuel Spitschan.** A PhD in the unit depends on a suitable project, supervision capacity and confirmed funding. Funding arrangements differ between programmes, as outlined below.
 

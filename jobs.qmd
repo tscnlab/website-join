@@ -1,6 +1,6 @@
 ---
 title: Jobs
-description: Current job vacancies and information about externally funded research at the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE).
+description: PhD position in human visual and circadian neuroscience. Four years, E13 (75%), starting from 1 June 2027. Apply by 26 February 2027.
 ---
 
 # Jobs
@@ -9,9 +9,57 @@ description: Current job vacancies and information about externally funded resea
 {{< include _generated/jobs-status.md >}}
 :::
 
-Future vacancies will be listed here with the role, location, application deadline and application instructions.
+## PhD position in human visual and circadian neuroscience {#human-visual-and-circadian-neuroscience}
 
-## PhD opportunities
+**How daylight tunes sensory function**
+
+- **Start date:** from 1 June 2027.
+- **Pay grade:** E13 (75%).
+- **Duration:** four years.
+- **Funded by:** VELUX STIFTUNG.
+- **Application deadline:** 26 February 2027.
+
+[Download the full PhD advert (PDF)](assets/jobs/20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf){.pdf-link download="20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf"}
+
+### The scientific question
+
+Daylight activates rods, cones and retinal cells that contain melanopsin. How does the nervous system use signals from these photoreceptors to adjust visual sensitivity? Could the same mechanisms shape the body clock's response to light?
+
+### Your doctoral work
+
+You will use stimulation paradigms to measure visual sensitivity with human psychophysics, pupil responses with pupillometry, and neuroendocrine responses such as melatonin suppression. You will lead lab and field studies with volunteers, build reproducible analyses and share your findings in papers and talks.
+
+### Your background
+
+You have a master's degree or equivalent in neuroscience, psychology, biology, engineering or a related field.
+
+You must have experience conducting studies with human participants and analysing experimental data. You should be able to use R or Python and feel comfortable working scheduled evening sessions.
+
+### Your research group
+
+You will join the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE) at the Technical University of Munich and the Max Planck Institute for Biological Cybernetics. You will develop research ideas with lab colleagues and international collaborators. Prof. Dr. Manuel Spitschan will supervise your work, from planning experiments to interpreting your findings.
+
+Attendance in person is required; remote arrangements are not available.
+
+[Lab mission statement](https://tscnlab.org/mission-statement/)
+
+### How to apply for this position
+
+Email **one PDF** to Prof. Spitschan at [manuel.spitschan@tum.de](mailto:manuel.spitschan@tum.de?subject=How%20daylight%20tunes%20sensory%20function%3A%20Application) by **26 February 2027**.
+
+Use the subject line: **How daylight tunes sensory function: Application**
+
+Include in your PDF:
+
+- A **one-page motivation letter** on your fit for the project, with contact details for **two academic referees**.
+- A **CV of up to two pages**.
+- Your own **code sample**, for example a GitHub or portfolio link.
+- A **scientific writing sample**, for example your master's thesis or a paper.
+- A brief **statement on your use of AI** generally and in preparing this application.
+
+Please also read our [general contact guidance](apply.qmd).
+
+## Structured PhD programmes
 
 PhD positions are usually advertised on this page. For structured doctoral programmes and their 2026 application deadlines, see [PhD opportunities](phd.qmd). Admission to a programme does not guarantee a funded position in the unit.
 

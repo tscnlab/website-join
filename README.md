@@ -58,6 +58,10 @@ the virtual environment activated; hooks use `python3`.
   it contains no former project lists, titles, background counts or query links.
 - `jobs.qmd`: vacancies. `en.jobs_status` in `shared/content.yml` supplies the
   shared vacancy status on the home and jobs pages.
+  Approved job advert PDFs are stored in `assets/jobs/`, linked from the vacancy
+  and explicitly included in both `_quarto.yml` resources and the public-file
+  allowlist in `scripts/build.py`. They are separate from the unpublished student
+  project archive. Keep the current vacancy link in `phd.qmd` up to date.
 - `phd.qmd`: structured programmes, application dates and funding conditions.
 - `research-visits.qmd`: short research visits and relevant funding routes.
 - `shared/content.yml`: unit name, content date, expectations, funding,

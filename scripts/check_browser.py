@@ -6,6 +6,7 @@ import functools
 import http.server
 import json
 import os
+from pathlib import Path
 import threading
 
 from playwright.sync_api import sync_playwright
@@ -37,6 +38,13 @@ def check():
             assert page.locator('.skip-link').evaluate('(el) => el === document.activeElement')
             page.get_by_role('link', name='Job vacancies').click()
             assert page.locator('h1').inner_text() == 'Jobs'
+            assert page.get_by_role('heading', name='PhD position in human visual and circadian neuroscience', exact=True).is_visible()
+            with page.expect_download() as job_download:
+                page.get_by_role('link', name='Download the full PhD advert (PDF)').click()
+            advert = '20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf'
+            assert job_download.value.suggested_filename == advert
+            assert job_download.value.failure() is None
+            assert Path(job_download.value.path()).read_bytes() == (ROOT / 'assets/jobs' / advert).read_bytes()
             page.get_by_role('link', name='Funding and fellowships', exact=True).click()
             page.get_by_role('link', name='contact us with your research idea and the programme you have in mind').click()
             assert page.url.endswith('/apply.html#fellowships-and-research-visits')
@@ -125,7 +133,7 @@ def check():
         report = {'result':'PASS','public_pages':len(routes),'unpublished_projects':len(archived),
                   'layout_checks':observations,
                   'behaviour':['Opportunity and application navigation','Funding anchors','Keyboard skip link',
-                               'General guidance PDF download','No project listings or discovery UI',
+                               'General guidance and PhD advert PDF downloads','No project listings or discovery UI',
                                'Retired project and collaboration URLs return 404','No-JavaScript and local HTML navigation'],
                   'browser_errors':failures}
         (results/'browser-report.json').write_text(json.dumps(report,indent=2)+'\n')
