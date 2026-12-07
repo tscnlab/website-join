@@ -14,6 +14,19 @@ a[href^="mailto:"]{overflow-wrap:anywhere}
 .footer-description{min-width:0}
 
 /* Entry routes share the existing typography and keep recruitment status visible. */
+.featured-vacancy{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:32px;align-items:center;margin-bottom:48px;padding:28px 32px;border-top:4px solid var(--accent);border-radius:3px;background:var(--ink);color:var(--paper)}
+.featured-vacancy h2{color:inherit;font-size:clamp(26px,2.6vw,34px);line-height:1.2;margin:0;max-width:680px}
+.featured-vacancy p{margin:0}
+.featured-vacancy-label{margin-bottom:12px;color:#edc8aa;font-size:16px;font-weight:650}
+.featured-vacancy-actions{min-width:0}
+.featured-vacancy-actions p+p{margin-top:12px}
+.featured-vacancy a{font-size:14px;font-weight:600}
+.featured-vacancy .vacancy-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 18px;border:1px solid var(--paper);border-radius:3px;background:var(--paper);color:var(--ink);text-decoration:none}
+.featured-vacancy .vacancy-primary:hover{background:var(--wash);text-decoration:underline}
+.featured-vacancy .vacancy-pdf{display:inline-flex;align-items:center;min-height:44px;color:var(--paper)}
+.featured-vacancy .vacancy-pdf:hover{color:#edc8aa}
+.featured-vacancy a:focus-visible{outline-color:#edc8aa}
+@media(max-width:700px){.featured-vacancy{grid-template-columns:minmax(0,1fr);gap:16px;margin-bottom:32px;padding:18px}.featured-vacancy h2{font-size:24px}.featured-vacancy-label{font-size:14px}.featured-vacancy-actions p+p{margin-top:8px}}
 .join-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;border-top:1px solid var(--line);padding-top:30px}
 .join-option{min-width:0;display:flex;flex-direction:column}
 .join-option h2{font-size:28px;margin:0 0 16px}

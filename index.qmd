@@ -3,6 +3,23 @@ title: Join the unit
 description: Student projects, jobs, PhD opportunities and research visits at the Translational Sensory & Circadian Neuroscience Unit (MPS/TUM/TUMCREATE).
 ---
 
+:::: {.featured-vacancy role="region" aria-labelledby="featured-phd-title"}
+::: {.featured-vacancy-copy}
+::: {.featured-vacancy-label}
+Apply by 26 February 2027
+:::
+
+## PhD position in human visual and circadian neuroscience {#featured-phd-title}
+
+:::
+
+::: {.featured-vacancy-actions}
+[View advert and apply](jobs.qmd#human-visual-and-circadian-neuroscience){.vacancy-primary}
+
+[Download advert (PDF)](assets/jobs/20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf){.vacancy-pdf download="20261207-tSCN-PhD-Human-Visual-and-Circadian-Neuroscience.pdf"}
+:::
+::::
+
 ::: {.home-hero}
 ::: {.eyebrow}
 TÜBINGEN · MUNICH
